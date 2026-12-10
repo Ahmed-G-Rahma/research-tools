@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+
+  <!-- ============ (a) Loop ============ -->
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#212529">(a) Loop</text>
+
+  <!-- heat out to coolant -->
+  <text x="450" y="24" font-size="13" text-anchor="middle" fill="#1c7ed6">Heat out Q<tspan dy="3" font-size="10">out</tspan><tspan dy="-3"> to the coolant (T</tspan><tspan dy="3" font-size="10">coolant</tspan><tspan dy="-3">, h</tspan><tspan dy="3" font-size="10">coolant</tspan><tspan dy="-3">)</tspan></text>
+  <g stroke="#1c7ed6" stroke-width="2.5" fill="#1c7ed6">
+    <line x1="360" y1="66" x2="360" y2="44"/><polygon points="355,46 365,46 360,36" stroke="none"/>
+    <line x1="420" y1="66" x2="420" y2="44"/><polygon points="415,46 425,46 420,36" stroke="none"/>
+    <line x1="480" y1="66" x2="480" y2="44"/><polygon points="475,46 485,46 480,36" stroke="none"/>
+    <line x1="540" y1="66" x2="540" y2="44"/><polygon points="535,46 545,46 540,36" stroke="none"/>
+  </g>
+
+  <!-- coolant jacket -->
+  <rect x="320" y="70" width="260" height="40" rx="6" fill="#d0ebff" stroke="#1c7ed6" stroke-width="1.5"/>
+
+  <!-- loop pipe -->
+  <rect x="230" y="90" width="440" height="180" rx="18" fill="none" stroke="#868e96" stroke-width="10"/>
+  <!-- evaporator and condenser sections -->
+  <line x1="300" y1="270" x2="600" y2="270" stroke="#d9480f" stroke-width="14" stroke-linecap="round"/>
+  <line x1="330" y1="90" x2="570" y2="90" stroke="#1c7ed6" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- flow direction -->
+  <g fill="#212529">
+    <polygon points="634,263 634,277 648,270"/>
+    <polygon points="663,188 677,188 670,174"/>
+    <polygon points="296,83 296,97 282,90"/>
+    <polygon points="223,172 237,172 230,186"/>
+  </g>
+
+  <!-- labels inside the loop -->
+  <text x="450" y="128" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c7ed6">Condenser (L<tspan dy="3" font-size="10">c</tspan><tspan dy="-3">)</tspan></text>
+  <text x="565" y="128" font-size="12" text-anchor="end" fill="#495057">x = 1</text>
+  <text x="335" y="128" font-size="12" text-anchor="start" fill="#495057">x = 0</text>
+
+  <text x="450" y="178" font-size="14" text-anchor="middle" fill="#212529">Saturated two-phase loop</text>
+  <text x="450" y="197" font-size="12" text-anchor="middle" fill="#495057">T<tspan dy="3" font-size="9">sat</tspan><tspan dy="-3"> and P</tspan><tspan dy="3" font-size="9">sat</tspan><tspan dy="-3"> are solved, not set</tspan></text>
+
+  <text x="450" y="250" font-size="14" font-weight="bold" text-anchor="middle" fill="#d9480f">Evaporator (L<tspan dy="3" font-size="10">e</tspan><tspan dy="-3">)</tspan></text>
+  <text x="305" y="250" font-size="12" text-anchor="start" fill="#495057">x = 0</text>
+  <text x="595" y="250" font-size="12" text-anchor="end" fill="#495057">x = 1</text>
+
+  <!-- riser and downcomer labels -->
+  <text x="690" y="176" font-size="14" font-weight="bold" fill="#212529">Riser</text>
+  <text x="690" y="194" font-size="12" fill="#495057">two-phase, up</text>
+  <text x="210" y="176" font-size="14" font-weight="bold" text-anchor="end" fill="#212529">Downcomer</text>
+  <text x="210" y="194" font-size="12" text-anchor="end" fill="#495057">liquid, down</text>
+
+  <!-- heat in -->
+  <g stroke="#d9480f" stroke-width="2.5" fill="#d9480f">
+    <line x1="340" y1="332" x2="340" y2="292"/><polygon points="335,294 345,294 340,284" stroke="none"/>
+    <line x1="400" y1="332" x2="400" y2="292"/><polygon points="395,294 405,294 400,284" stroke="none"/>
+    <line x1="460" y1="332" x2="460" y2="292"/><polygon points="455,294 465,294 460,284" stroke="none"/>
+    <line x1="520" y1="332" x2="520" y2="292"/><polygon points="515,294 525,294 520,284" stroke="none"/>
+    <line x1="580" y1="332" x2="580" y2="292"/><polygon points="575,294 585,294 580,284" stroke="none"/>
+  </g>
+  <text x="460" y="352" font-size="13" text-anchor="middle" fill="#d9480f">Heat input Q<tspan dy="3" font-size="10">in</tspan><tspan dy="-3"> (e.g. a CPU)</tspan></text>
+
+  <text x="880" y="352" font-size="11" text-anchor="end" fill="#868e96">x = vapour quality (model assumption). Not to scale.</text>
+
+  <line x1="20" y1="372" x2="880" y2="372" stroke="#dee2e6" stroke-width="1"/>
+
+  <!-- ============ (b) Thermal network ============ -->
+  <text x="20" y="400" font-size="15" font-weight="bold" fill="#212529">(b) Thermal-resistance network (heat Q flows left to right)</text>
+
+  <!-- Q in / out arrows -->
+  <g stroke="#495057" stroke-width="2" fill="#495057">
+    <line x1="22" y1="470" x2="56" y2="470"/><polygon points="54,465 54,475 63,470" stroke="none"/>
+    <line x1="858" y1="470" x2="884" y2="470"/><polygon points="882,465 882,475 891,470" stroke="none"/>
+  </g>
+  <text x="36" y="460" font-size="12" text-anchor="middle" fill="#495057">Q</text>
+  <text x="874" y="460" font-size="12" text-anchor="middle" fill="#495057">Q</text>
+
+  <!-- wires -->
+  <g stroke="#495057" stroke-width="2">
+    <line x1="70" y1="470" x2="118" y2="470"/><line x1="178" y1="470" x2="226" y2="470"/>
+    <line x1="226" y1="470" x2="274" y2="470"/><line x1="334" y1="470" x2="382" y2="470"/>
+    <line x1="382" y1="470" x2="430" y2="470"/><line x1="490" y1="470" x2="538" y2="470"/>
+    <line x1="538" y1="470" x2="586" y2="470"/><line x1="646" y1="470" x2="694" y2="470"/>
+    <line x1="694" y1="470" x2="742" y2="470"/><line x1="802" y1="470" x2="850" y2="470"/>
+  </g>
+
+  <!-- resistors (zigzags) -->
+  <g fill="none" stroke-width="2.5" stroke-linejoin="round">
+    <polyline stroke="#d9480f" points="118,470 123,462 133,478 143,462 153,478 163,462 173,478 178,470"/>
+    <polyline stroke="#d9480f" points="274,470 279,462 289,478 299,462 309,478 319,462 329,478 334,470"/>
+    <polyline stroke="#1c7ed6" points="430,470 435,462 445,478 455,462 465,478 475,462 485,478 490,470"/>
+    <polyline stroke="#1c7ed6" points="586,470 591,462 601,478 611,462 621,478 631,462 641,478 646,470"/>
+    <polyline stroke="#0b7285" points="742,470 747,462 757,478 767,462 777,478 787,462 797,478 802,470"/>
+  </g>
+
+  <!-- resistor labels -->
+  <g font-size="13" text-anchor="middle" fill="#212529">
+    <text x="148" y="452">R<tspan dy="3" font-size="10">e,w</tspan></text>
+    <text x="304" y="452">R<tspan dy="3" font-size="10">e,P</tspan></text>
+    <text x="460" y="452">R<tspan dy="3" font-size="10">c,P</tspan><tspan dy="-3">(T</tspan><tspan dy="3" font-size="10">sat</tspan><tspan dy="-3">)</tspan></text>
+    <text x="616" y="452">R<tspan dy="3" font-size="10">c,w</tspan></text>
+    <text x="772" y="452">R<tspan dy="3" font-size="10">c,out</tspan></text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#495057">
+    <text x="148" y="434">wall conduction</text>
+    <text x="304" y="434">boiling (Imura)</text>
+    <text x="460" y="434">condensing film (J–R)</text>
+    <text x="616" y="434">wall conduction</text>
+    <text x="772" y="434">coolant convection</text>
+  </g>
+
+  <!-- nodes -->
+  <g stroke="#212529" stroke-width="2" fill="#ffffff">
+    <circle cx="70" cy="470" r="6"/><circle cx="226" cy="470" r="6"/>
+    <circle cx="382" cy="470" r="6" fill="#212529"/>
+    <circle cx="538" cy="470" r="6"/><circle cx="694" cy="470" r="6"/><circle cx="850" cy="470" r="6"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#212529">
+    <text x="70" y="498">T<tspan dy="3" font-size="10">e,w,o</tspan></text>
+    <text x="226" y="498">T<tspan dy="3" font-size="10">e,w,i</tspan></text>
+    <text x="382" y="498" font-weight="bold">T<tspan dy="3" font-size="10">sat</tspan></text>
+    <text x="538" y="498">T<tspan dy="3" font-size="10">c,w,i</tspan></text>
+    <text x="694" y="498">T<tspan dy="3" font-size="10">c,w,o</tspan></text>
+    <text x="850" y="498">T<tspan dy="3" font-size="10">coolant</tspan></text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#495057">
+    <text x="70" y="516">evaporator outer wall</text>
+    <text x="226" y="516">evaporator inner wall</text>
+    <text x="382" y="516" fill="#212529" font-weight="bold">vapour (solved)</text>
+    <text x="538" y="516">condenser inner wall</text>
+    <text x="694" y="516">condenser outer wall</text>
+    <text x="850" y="516">coolant (input)</text>
+  </g>
+
+  <!-- the equation that is solved -->
+  <text x="450" y="560" font-size="15" text-anchor="middle" fill="#212529">Solved for T<tspan dy="3" font-size="11">sat</tspan><tspan dy="-3">:   T</tspan><tspan dy="3" font-size="11">sat</tspan><tspan dy="-3"> − T</tspan><tspan dy="3" font-size="11">coolant</tspan><tspan dy="-3"> = Q · [ R</tspan><tspan dy="3" font-size="11">c,P</tspan><tspan dy="-3">(T</tspan><tspan dy="3" font-size="11">sat</tspan><tspan dy="-3">) + R</tspan><tspan dy="3" font-size="11">c,w</tspan><tspan dy="-3"> + R</tspan><tspan dy="3" font-size="11">c,out</tspan><tspan dy="-3"> ]</tspan></text>
+  <text x="450" y="582" font-size="12" text-anchor="middle" fill="#495057">R<tspan dy="3" font-size="9">c,P</tspan><tspan dy="-3"> changes with T</tspan><tspan dy="3" font-size="9">sat</tspan><tspan dy="-3"> through the condensation correlation, so T</tspan><tspan dy="3" font-size="9">sat</tspan><tspan dy="-3"> is found by bisection.</tspan></text>
+</svg>
