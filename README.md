@@ -5,7 +5,7 @@ I wrote them with help from large language models (LLMs), to make repeated steps
 
 | File | What it does |
 |---|---|
-| `tpct_model.py` | **TPCT pre-model (trial, 09/2024).** Low-fidelity design model of a two-phase thermosyphon loop: operating pressure, pressure drops, filling ratio, heat-transfer coefficients and wall temperatures. [Details](#tpct-pre-model-trial-version) |
+| `tpct_model.py` | **TPCT pre-model (trial, 09/2024).** Low-fidelity design model of a two-phase thermosyphon loop: operating pressure, pressure drops, filling ratio, heat-transfer coefficients and wall temperatures. Every run draws the temperatures on a figure and saves a new copy. [Details](#tpct-pre-model-trial-version) |
 | `wavelet_scalogram.py` | Wavelet (CWT) time–frequency map of a signal, such as pressure at a CFD monitor point, showing **when** each frequency appears. [Details](#wavelet-scalogram) |
 | `collect_spatiotemporal_data.py` | Merges one CSV file per time step (position and value) into one table of position against time, plus a transposed copy. |
 | `psd_dominant_frequencies.py` | Reads a power spectrum (PSD) from Excel, finds the dominant low frequencies and tests whether other peaks are harmonics. Saves a plot and prints a report. |
@@ -32,6 +32,7 @@ Before building a thermosyphon or running CFD, I need quick answers. Will this p
 6. **Liquid height and filling ratio**, with two checks that the loop can circulate.
 7. **Heat-transfer coefficients**: 8 boiling correlations for the evaporator and 7 condensation correlations for the condenser, printed side by side.
 8. **Thermal-resistance network** and the wall temperatures, from the evaporator wall to the coolant. The script then checks that the network returns the coolant temperature, so the energy balance is closed.
+9. **Figure.** A window opens with the temperatures drawn on the loop, the temperature drop along the heat path, and a table of the inputs and main results.
 
 | Evaporator (nucleate boiling) | Condenser (film condensation) |
 |---|---|
@@ -52,7 +53,13 @@ Edit the `Inlet_Parameters` block at the top of `tpct_model.py`: the heat load, 
 python tpct_model.py
 ```
 
-Example with the default inputs (water, 700 W, coolant at 25 °C, h<sub>coolant</sub> = 15 kW/m²K):
+Every run opens this figure and saves a **new** copy in a `TPCT_runs` folder next to the script, named by date and time (for example `TPCT_run_2026-12-10_17-30-40.png`), together with a `.txt` log of the full console output. Nothing is overwritten, so runs with different inputs can be compared later.
+
+![Figure from one run of the TPCT pre-model](docs/tpct_run_example.png)
+
+*(a) The loop, with the evaporator and condenser coloured by wall temperature. (b) The temperature along the heat path and the drop across each resistance. (c) The inputs and main results.*
+
+Console output with the default inputs (water, 700 W, coolant at 25 °C, h<sub>coolant</sub> = 15 kW/m²K):
 
 ```
 Operating point (condenser energy balance):
@@ -108,7 +115,6 @@ python wavelet_scalogram.py examples/synthetic_pressure_signal.csv --save scalog
 - Close to the start and the end of the record, the low frequencies are less reliable (the "cone of influence").
 
 ---
-
 
 ## Use
 
