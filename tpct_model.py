@@ -1,15 +1,11 @@
 """
-TPCT pre-model (trial version)
-First written: 09/2024. Updated 12/2026: the saturation state is now solved from the
-condenser energy balance with the coolant as the boundary condition, and every run
-draws the temperatures on a figure.
+TPCT pre-model (trial version) - FIGURE VERSION (same as tpct_model.py on GitHub)
+Same model as tpct_model.py. At the end it opens a figure window with the
+temperatures drawn on the loop, and every run saves a NEW figure and a NEW log
+(time-stamped, nothing is overwritten) in the TPCT_runs folder next to this file.
 
 Low-fidelity design model for a two-phase closed thermosiphon in loop form
-(evaporator, riser, condenser, downcomer). See README.md and docs/tpct_schematic.svg.
-
-At the end it opens a figure window with the temperatures drawn on the loop. Every
-run saves a NEW figure and a NEW log (time-stamped, nothing is overwritten) in the
-TPCT_runs folder next to this file.
+(evaporator, riser, condenser, downcomer).
 
 Given the heat load, loop geometry, working fluid and condenser coolant, the script:
   0. finds the operating point: the saturation temperature (and pressure) at
@@ -28,7 +24,7 @@ Given the heat load, loop geometry, working fluid and condenser coolant, the scr
   7. builds the thermal-resistance network and predicts wall temperatures.
 
 How to use: edit the values in the "Inlet_Parameters" block below, then run
-    python tpct_model.py
+    python Tpct_gui.py
 Results are printed to the console, saved to TPCT_runs/TPCT_run_<date_time>.txt,
 and drawn in TPCT_runs/TPCT_run_<date_time>.png.
 """
@@ -990,6 +986,25 @@ def temp_color(key, alpha=1.0):
     return (r, g_, b, alpha)
 
 
+def draw_table(ax, title, rows, header_color, highlight_row=None):
+    """Draw a two-column table (quantity, value) on an empty axis."""
+    ax.axis("off")
+    ax.set_title(title, loc="left", fontweight="bold", fontsize=12)
+    table = ax.table(cellText=[list(r) for r in rows], colLabels=["Quantity", "Value"],
+                     cellLoc="left", colLoc="left", loc="upper center", colWidths=[0.62, 0.38])
+    table.auto_set_font_size(False)
+    table.set_fontsize(9)
+    table.scale(1, 1.35)
+    for (r, c), cell in table.get_celld().items():
+        cell.set_edgecolor("#dee2e6")
+        if r == 0:
+            cell.set_facecolor(header_color)
+            cell.set_text_props(fontweight="bold")
+        elif r == highlight_row:
+            cell.set_facecolor("#ffe3e3")
+    return table
+
+
 if d_crit_min <= pipe_diameter_in <= d_crit_max:
     regime = "two-phase flow"
 elif pipe_diameter_in > d_crit_max:
@@ -998,12 +1013,13 @@ else:
     regime = "no flow"
 balance_closed = abs(T_coolant_check - T_coolant) < 0.01
 
-fig = plt.figure(figsize=(16, 9))
+fig = plt.figure(figsize=(20, 9.5))
 fig.suptitle(f"TPCT pre-model  |  run {run_time.strftime('%Y-%m-%d %H:%M:%S')}", fontsize=15, fontweight="bold")
-grid = fig.add_gridspec(2, 2, width_ratios=[1.15, 1], height_ratios=[1, 1.05], wspace=0.12, hspace=0.42)
-ax_loop = fig.add_subplot(grid[:, 0])
-ax_prof = fig.add_subplot(grid[0, 1])
-ax_tab = fig.add_subplot(grid[1, 1])
+grid = fig.add_gridspec(2, 3, width_ratios=[1.45, 1, 1], height_ratios=[1, 1.15], wspace=0.1, hspace=0.35)
+ax_loop = fig.add_subplot(grid[:, 0])     # (a) loop, full height on the left
+ax_prof = fig.add_subplot(grid[0, 1:])    # (b) temperature profile, top right
+ax_in = fig.add_subplot(grid[1, 1])       # (c) inputs table
+ax_res = fig.add_subplot(grid[1, 2])      # (d) results table
 
 # ---------- (a) the loop with its temperatures ----------
 ax = ax_loop
@@ -1047,12 +1063,12 @@ ax.text(5, yt + 1.6, f"Coolant  {temps_C['coolant']:.1f} °C,  h = {h_coolant:.0
         ha="center", va="center", fontsize=11, color="#1c4f8a", bbox=box)
 
 # temperature labels
-ax.text(5, yt - 1.05, f"Condenser wall\ninner {temps_C['cond_in']:.1f} °C   |   outer {temps_C['cond_out']:.1f} °C",
+ax.text(5, yt - 0.92, f"Condenser wall\ninner {temps_C['cond_in']:.1f} °C   |   outer {temps_C['cond_out']:.1f} °C",
         ha="center", va="center", fontsize=10.5, bbox=dict(box, ec=temp_color("cond_in")))
 ax.text(5, ym, f"Vapour (saturated)\n$T_{{sat}}$ = {temps_C['sat']:.1f} °C\n$P_{{sat}}$ = {P_sat / 1000:.1f} kPa",
-        ha="center", va="center", fontsize=13, fontweight="bold",
+        ha="center", va="center", fontsize=12, fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.5", fc=temp_color("sat", 0.25), ec=temp_color("sat"), lw=1.5))
-ax.text(5, yb + 1.05, f"Evaporator wall\ninner {temps_C['evap_in']:.1f} °C   |   outer {temps_C['evap_out']:.1f} °C",
+ax.text(5, yb + 0.92, f"Evaporator wall\ninner {temps_C['evap_in']:.1f} °C   |   outer {temps_C['evap_out']:.1f} °C",
         ha="center", va="center", fontsize=10.5, bbox=dict(box, ec=temp_color("evap_out")))
 ax.text(xr + 0.35, ym, "Riser\n(two-phase, up)", ha="left", va="center", fontsize=10)
 ax.text(xl - 0.35, ym, "Downcomer\n(liquid, down)", ha="right", va="center", fontsize=10)
@@ -1088,37 +1104,40 @@ ax.set_ylim(y_low, y_high)
 ax.grid(axis="y", alpha=0.3)
 ax.set_title(f"(b) Temperature along the heat path  (Q = {Q_in:.0f} W)", loc="left", fontweight="bold", fontsize=12)
 
-# ---------- (c) inputs and results ----------
-ax = ax_tab
-ax.axis("off")
-ax.set_title("(c) Inputs and results", loc="left", fontweight="bold", fontsize=12)
-rows = [
-    ("Fluid", fluid),
+# ---------- (c) input data ----------
+input_rows = [
+    ("Working fluid", fluid),
     ("Heat load  Q_in", f"{Q_in:.0f} W"),
-    ("Coolant temperature / coolant-side HTC", f"{temps_C['coolant']:.1f} °C  /  {h_coolant:.0f} W/m²K"),
-    ("Evaporator  D x L", f"{pipe_diameter_in * 1e3:.1f} mm x {L_e * 1e3:.0f} mm"),
-    ("Condenser  L", f"{L_c * 1e3:.0f} mm"),
-    ("Saturation temperature / pressure", f"{temps_C['sat']:.2f} °C  /  {P_sat / 1000:.2f} kPa"),
-    ("Flow regime check (critical diameters)", regime),
+    ("Coolant temperature", f"{temps_C['coolant']:.1f} °C"),
+    ("Coolant-side HTC", f"{h_coolant:.0f} W/m²K"),
+    ("Evaporator inner diameter", f"{pipe_diameter_in * 1e3:.1f} mm"),
+    ("Riser / condenser / downcomer D", f"{pipe_diameter_ri * 1e3:.1f} / {pipe_diameter_co * 1e3:.1f} / {pipe_diameter_do * 1e3:.1f} mm"),
+    ("Wall thickness", f"{pipe_thickness * 1e3:.1f} mm"),
+    ("Evaporator length  L_e", f"{L_e * 1e3:.0f} mm"),
+    ("Condenser length  L_c", f"{L_c * 1e3:.0f} mm"),
+    ("Riser / downcomer length", f"{L_ri * 1e3:.0f} / {L_do * 1e3:.0f} mm"),
+    ("Tube conductivity  k_tube", f"{k_tube:.0f} W/mK"),
+    ("Chisholm coefficient  C", f"{C}"),
+]
+draw_table(ax_in, "(c) Input data", input_rows, header_color="#dbe4ff")
+
+# ---------- (d) results ----------
+result_rows = [
+    ("Saturation temperature  T_sat", f"{temps_C['sat']:.2f} °C"),
+    ("Saturation pressure  P_sat", f"{P_sat / 1000:.2f} kPa"),
+    ("Flow regime (critical diameters)", regime),
+    ("Vapour quality / void fraction", f"{Quality:.3f} / {alpha:.3f}"),
     ("Evaporator HTC (Imura)", f"{h_e:.0f} W/m²K"),
     ("Condenser HTC (Jouhara-Robinson)", f"{h_c:.0f} W/m²K"),
-    ("Total resistance, evaporator wall to coolant", f"{R_tot_2:.4f} K/W"),
+    ("Evaporator wall, outer", f"{temps_C['evap_out']:.2f} °C"),
+    ("Condenser wall, inner", f"{temps_C['cond_in']:.2f} °C"),
+    ("Total resistance  R_tot_2", f"{R_tot_2:.4f} K/W"),
     ("Filling ratio", f"{FR:.3f}"),
     ("Total loop pressure drop", f"{delta_P_system_Total:.1f} Pa"),
-    ("Condenser energy balance closed", "yes" if balance_closed else "NO - check inputs"),
+    ("Energy balance closed", "yes" if balance_closed else "NO - check inputs"),
 ]
-table = ax.table(cellText=[list(r) for r in rows], colLabels=["Quantity", "Value"],
-                 cellLoc="left", colLoc="left", loc="upper center", colWidths=[0.56, 0.44])
-table.auto_set_font_size(False)
-table.set_fontsize(9)
-table.scale(1, 1.32)
-for (r, c), cell in table.get_celld().items():
-    cell.set_edgecolor("#dee2e6")
-    if r == 0:
-        cell.set_facecolor("#e9ecef")
-        cell.set_text_props(fontweight="bold")
-    elif r == len(rows) and not balance_closed:
-        cell.set_facecolor("#ffe3e3")
+draw_table(ax_res, "(d) Results", result_rows, header_color="#d3f9d8",
+           highlight_row=None if balance_closed else len(result_rows))
 
 fig.text(0.01, 0.01, f"Saved as TPCT_runs/{fig_path.name}", fontsize=8, color="#868e96")
 fig.savefig(fig_path, dpi=150, bbox_inches="tight")
