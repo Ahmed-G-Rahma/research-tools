@@ -109,10 +109,6 @@ python wavelet_scalogram.py examples/synthetic_pressure_signal.csv --save scalog
 
 ---
 
-## How LLMs helped with these two tools
-
-- **From paper to code.** I gave the LLM each correlation as written in the paper and asked for a Python function, then checked it against the source: exponents, units, and K or °C.
-- **Review.** I used Claude Code to review both tools. It found that the first version of the model fixed the saturation pressure, so the condenser wall came out at −85 °C (and as a complex number for a warmer condenser). I chose to make the coolant the boundary condition and solve for T<sub>sat</sub>. It also found the frequency-axis error in my first scalogram, and tested the fix with the synthetic signal above.
 
 ## Use
 
